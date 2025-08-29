@@ -13,5 +13,60 @@
         </style>
     </head>
     <body>
-        
+        <h1>Gestión de productos</h1>
+
+        <h3>Agregar Productos</h3>
+        <table>
+            <head>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombres</th>
+                    <th>Descripcion</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </head>
+            <tbody id="table-productos"></tbody>
+        </table>
+        <script>
+            const apiUrl = ""
+            async function cargaProductos(){
+                const resp= await fetch(apiUrl);
+                const productos= await resp.json();
+                const tbody = document.getElementByid("table-productos");
+                tbody.innerHTML ="";
+                productos.forEach(p=>{
+                    tbody.innerHTML +=
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.producto}</td>
+                        <td>${p.descripcion}</td>
+                        <td>${p.precio}</td>
+                        <td><button onclick="eliminarProducto(${p.id})">Eliminar</button>
+                        </td>
+                    </tr>;
+                });
+            }
+            async function agregarProducto(){
+                const nombre= document.getElementByid("nombre").value;
+                const descripcion= document.getElementByid("descripcion").value;
+                const precio= parseFloat(document.getElementByid("precio"),value);
+                if (!nombre || !precio || precio <=0){
+                    alert("campos incompletos")
+                    return;
+                }
+                await fetch (apiUrl, {
+                    method: "POST",
+                    headers: {"Content-TYPR": "application/json"},
+                    body: JSON.stringify({nombre, descripcion, precio})
+                });
+                cargarProductos();
+            }
+            async function eliminarProducto(id) {
+                await fetch('${apiUrl}/${id}', {method: "DELETE"});
+                cargarProducto();
+            }
+            cargarProducto();//carga producto al incio
+        </script>
     </body>
+</html>
